@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>FF Sensi Pro</title>
+
+<style>
+body{
+  margin:0;
+  font-family:Arial, sans-serif;
+  background:#000;
+  color:#fff;
+}
+header{
+  background:#ff7a00;
+  padding:15px;
+  text-align:center;
+  font-weight:bold;
+  font-size:18px;
+}
+.container{
+  padding:20px;
+}
+button{
+  width:100%;
+  padding:14px;
+  margin:7px 0;
+  background:#ff7a00;
+  border:none;
+  border-radius:8px;
+  font-weight:bold;
+}
+input{
+  width:100%;
+  padding:12px;
+  margin:6px 0;
+  border-radius:6px;
+  border:none;
+}
+.box{
+  background:#111;
+  padding:15px;
+  border-radius:10px;
+  margin-top:15px;
+}
+.hidden{display:none;}
+</style>
+</head>
+
+<body>
+
+<header>🔥 FF SENSI PRO 🔥</header>
+
+<div class="container">
+
+<div id="tela1">
+<h3>Qual sensi você quer escolher?</h3>
+<button onclick="setSensi('Fantasma')">👻 Fantasma</button>
+<button onclick="setSensi('VoipSensi')">🎧 VoipSensi</button>
+<button onclick="setSensi('Tow9')">⚡ Tow9</button>
+<button onclick="setSensi('Nobru')">🔥 Nobru</button>
+<button onclick="setSensi('Deusa')">👑 Deusa</button>
+<button onclick="setSensi('Ninja Top')">🥷 Ninja Top</button>
+<button onclick="setSensi('RuanFF')">💎 RuanFF</button>
+</div>
+
+<div id="tela2" class="hidden">
+<h3>Marca e modelo do celular</h3>
+<input id="marca" placeholder="Ex: Samsung, Redmi, Realme">
+<input id="modelo" placeholder="Ex: A15, 12, C55">
+<button onclick="gerar()">Gerar Sensibilidade</button>
+</div>
+
+<div id="tela3" class="hidden">
+<div class="box" id="resultado"></div>
+<div class="box" id="otimizacao"></div>
+</div>
+
+</div>
+
+<script>
+let tipoSensi="";
+
+function setSensi(nome){
+  tipoSensi = nome;
+  tela1.classList.add("hidden");
+  tela2.classList.remove("hidden");
+}
+
+function gerar(){
+let marca = document.getElementById("marca").value.toLowerCase();
+let modelo = document.getElementById("modelo").value.toLowerCase();
+let sensi="";
+
+if(marca.includes("samsung")){
+  if(modelo.includes("s")){
+    sensi=`Geral 94%<br>Red Dot 90%<br>2x 86%<br>4x 76%<br>AWM 60%<br>DPI 411`;
+  }else if(modelo.includes("a")){
+    sensi=`Geral 92%<br>Red Dot 88%<br>2x 82%<br>4x 72%<br>AWM 56%<br>DPI 406`;
+  }else{
+    sensi=`Geral 90%<br>Red Dot 85%<br>2x 80%<br>4x 70%<br>AWM 55%<br>DPI 400`;
+  }
+}
+
+else if(marca.includes("redmi") || marca.includes("xiaomi")){
+  if(modelo.includes("12") || modelo.includes("13")){
+    sensi=`Geral 95%<br>Red Dot 91%<br>2x 87%<br>4x 77%<br>AWM 61%<br>DPI 415`;
+  }else{
+    sensi=`Geral 93%<br>Red Dot 89%<br>2x 84%<br>4x 74%<br>AWM 58%<br>DPI 408`;
+  }
+}
+
+else if(marca.includes("poco")){
+  sensi=`Geral 96%<br>Red Dot 92%<br>2x 88%<br>4x 78%<br>AWM 62%<br>DPI 420`;
+}
+
+else if(marca.includes("realme")){
+  sensi=`Geral 94%<br>Red Dot 90%<br>2x 85%<br>4x 75%<br>AWM 59%<br>DPI 411`;
+}
+
+else if(marca.includes("motorola")){
+  sensi=`Geral 91%<br>Red Dot 87%<br>2x 82%<br>4x 72%<br>AWM 56%<br>DPI 402`;
+}
+
+else if(marca.includes("infinix")){
+  sensi=`Geral 93%<br>Red Dot 89%<br>2x 84%<br>4x 74%<br>AWM 58%<br>DPI 407`;
+}
+
+else if(marca.includes("tecno")){
+  sensi=`Geral 92%<br>Red Dot 88%<br>2x 83%<br>4x 73%<br>AWM 57%<br>DPI 405`;
+}
+
+else if(marca.includes("oppo")){
+  sensi=`Geral 94%<br>Red Dot 90%<br>2x 85%<br>4x 75%<br>AWM 59%<br>DPI 410`;
+}
+
+else if(marca.includes("vivo")){
+  sensi=`Geral 93%<br>Red Dot 89%<br>2x 84%<br>4x 74%<br>AWM 58%<br>DPI 408`;
+}
+
+else if(marca.includes("asus")){
+  sensi=`Geral 97%<br>Red Dot 93%<br>2x 89%<br>4x 79%<br>AWM 63%<br>DPI 425`;
+}
+
+else if(marca.includes("lg")){
+  sensi=`Geral 90%<br>Red Dot 86%<br>2x 80%<br>4x 70%<br>AWM 55%<br>DPI 398`;
+}
+
+else if(marca.includes("iphone")){
+  sensi=`Geral 89%<br>Red Dot 85%<br>2x 80%<br>4x 70%<br>AWM 54%<br>⚠️ iPhone não possui DPI`;
+}
+
+else{
+  sensi=`Geral 88%<br>Red Dot 84%<br>2x 79%<br>4x 69%<br>AWM 53%<br>DPI 400`;
+}
+
+tela2.classList.add("hidden");
+tela3.classList.remove("hidden");
+
+resultado.innerHTML=`
+<h3>🎯 ${tipoSensi}</h3>
+<b>Marca:</b> ${marca}<br>
+<b>Modelo:</b> ${modelo}<br><br>
+${sensi}
+`;
+
+otimizacao.innerHTML=`
+<h3>🚀 Otimização</h3>
+✔ Gráficos no suave<br>
+✔ Alto FPS ativado<br>
+✔ Sombras desligadas<br>
+✔ Limpar cache<br>
+✔ Fechar apps em segundo plano<br>
+⚠️ DPI apenas Android
+`;
+}
+</script>
+
+</body>
+</html>
